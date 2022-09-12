@@ -1,11 +1,11 @@
 # ignore outputs that accidentally get created during dev
 .env
-bin/
 **/__pycache__/
 *.py[cod]
-# note: keep AGENTS private but track it for convenience
-AGENTS.md
 # paperwork not part of source
-docs/build/
-coverage/
 .cache/
+docs/build/
+# keep AGENTS on hand for reference only
+AGENTS.md
+dist/
+coverage/

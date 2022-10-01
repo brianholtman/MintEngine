@@ -2,30 +2,23 @@
 from __future__ import annotations
 
 import argparse
-import datetime
-import sys
-from dataclasses import dataclass, field
 from typing import Sequence
-
-
-@dataclass
-class Entry:
-    title: str
-    content: str
-    tags: Sequence[str] = field(default_factory=list)
-    mood: str = "steady"
-    created_at: datetime.datetime = field(default_factory=datetime.datetime.utcnow)
-
-
 def record_entry(args: argparse.Namespace) -> int:
+    from src.models import Entry  # avoid circular imports on first load
+    from src.store import JournalStorage
+
     entry = Entry(
         title=args.title or "Untitled session",
         content=args.content or "",
         tags=[tag.strip() for tag in (args.tags or []).split(",") if tag.strip()],
         mood=args.mood,
     )
+
+    storage = JournalStorage("data/entries.json")
+    storage.append_entry(entry)
     print("Entry recorded:")
     print(entry)
+    print(f"Archived entry to {storage.storage_path}")
     return 0
 
 

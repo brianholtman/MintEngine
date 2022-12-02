@@ -1,0 +1,9 @@
+# Default configuration for LumenArchive CLI
+[data]
+path = "data/entries.json"
+
+[session]
+default_mood = "steady"
+prompt_seed = "scripts/prompt_seeder.py"
+review_limit = 20
+session_timeout_sec = 1800

@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import argparse
 from typing import Sequence
-def record_entry(args: argparse.Namespace) -> int:
-    from src.models import Entry  # avoid circular imports on first load
-    from src.store import JournalStorage
 
+from src.models import Entry
+from src.store import JournalStorage
+
+
+def record_entry(args: argparse.Namespace) -> int:
     entry = Entry(
         title=args.title or "Untitled session",
         content=args.content or "",
@@ -23,7 +25,12 @@ def record_entry(args: argparse.Namespace) -> int:
 
 
 def review_summary(_: argparse.Namespace) -> int:
-    print("Review mode is not wired yet, but notes can be read from the archive folder.")
+    storage = JournalStorage("data/entries.json")
+    entries = storage.list_entries()
+    print(f"Reviewing {len(entries)} entries from the archive.")
+    for record in entries[-3:]:
+        tags = ", ".join(record.get("tags", [])) or "no tags"
+        print(f"- {record.get('title', 'untitled')} @ {record.get('created_at')} ({tags})")
     return 0
 
 

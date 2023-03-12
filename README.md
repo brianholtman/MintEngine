@@ -15,3 +15,14 @@ The project is primarily CLI-driven so that I can capture my thoughts quickly, b
 2. Define how entries are stored (JSON, TOML, markdown fragments).
 3. Build a helper script to seed prompts and track streaks.
 4. Keep documentation of assumptions as the project evolves.
+
+## CLI status
+- `bin/lumen` delegates to `src.cli.main` and keeps the interface portable.
+- `entry` now persists into `data/entries.json` through `src.store.JournalStorage`.
+- `review` prints the last few records by reading the same archive, while `export` stays on the to-do list.
+- `scripts/review_runner.py` mimics the review loop when I need more visibility without wiring the CLI yet.
+
+## Supporting notes
+- `scripts/prompt_seeder.py` rotates five short reflection prompts that I can reuse for habit tracking.
+- Defaults live in `configs/default.toml`, which stores data paths, moods, and session timeouts.
+- For now documentation lives in `docs/`, covering usage, prompts, configuration, roadmaps, and sample entries.
